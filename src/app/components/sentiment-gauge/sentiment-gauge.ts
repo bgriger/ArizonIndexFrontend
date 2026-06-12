@@ -1,0 +1,49 @@
+import { Component, computed, input } from '@angular/core';
+import { NgApexchartsModule, ApexChart, ApexLegend } from 'ng-apexcharts';
+import { PriceSnapshot } from '../../models/price-snapshot';
+
+@Component({
+  selector: 'app-sentiment-gauge',
+  imports: [NgApexchartsModule],
+  templateUrl: './sentiment-gauge.html',
+  styleUrl: './sentiment-gauge.scss'
+})
+export class SentimentGauge {
+  snapshots = input<PriceSnapshot[]>([]);
+
+  counts = computed(() => {
+    const data = this.snapshots();
+    let bullish = 0, bearish = 0, neutral = 0;
+
+    for (let i = 1; i < data.length; i++) {
+      const diff = data[i].price - data[i - 1].price;
+      if (diff > 0) bullish++;
+      else if (diff < 0) bearish++;
+      else neutral++;
+    }
+
+    return { bullish, neutral, bearish };
+  });
+
+  hasData = computed(() => this.snapshots().length > 1);
+
+  series = computed<number[]>(() => {
+    const c = this.counts();
+    return [c.bullish, c.neutral, c.bearish];
+  });
+
+  labels = ['Bullish', 'Neutral', 'Bearish'];
+  colors = ['#22c55e', '#9ca3af', '#ef4444'];
+
+  chart: ApexChart = {
+    type: 'donut',
+    height: 240,
+    background: 'transparent',
+    foreColor: '#9ca3af'
+  };
+
+  legend: ApexLegend = {
+    position: 'bottom',
+    labels: { colors: '#9ca3af' }
+  };
+}

@@ -1,0 +1,19 @@
+.gauge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background-color: #1f2937;
+  border-radius: 8px;
+  flex: 1;
+}
+
+.title {
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.placeholder {
+  color: #9ca3af;
+  padding: 2rem 0;
+}

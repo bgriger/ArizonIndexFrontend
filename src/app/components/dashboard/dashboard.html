@@ -1,19 +1,36 @@
-<h1>Arizona Index</h1>
-<button (click)="capturePrice()">Capture Price</button>
+<app-news-ticker></app-news-ticker>
 
 <section class="tickers">
   <app-price-ticker [snapshots]="marketIndexHistory()" symbol="AZN"></app-price-ticker>
 </section>
 
 <section>
-  <app-price-chart [snapshots]="marketIndexHistory()"></app-price-chart>
+  <h2>Market Index</h2>
+  <app-price-chart [snapshots]="marketIndexHistory()" seriesName="Market Index"></app-price-chart>
+</section>
+
+<section>
+  <h2>AZN-VIX (Volatility Index)</h2>
+  <app-price-chart [snapshots]="vixHistory()" seriesName="AZN-VIX"></app-price-chart>
+</section>
+
+<section>
+  <h2>Market Internals</h2>
+  <div class="donuts">
+    <app-sentiment-gauge [snapshots]="marketIndexHistory()"></app-sentiment-gauge>
+    <app-market-breadth [basket]="latestOtherSources()" [indexHistory]="marketIndexHistory()"></app-market-breadth>
+  </div>
 </section>
 
 <section>
   <h2>Market Basket (Latest)</h2>
   <table>
     <thead>
-      <tr><th>Retailer</th><th>Price</th><th>As Of</th></tr>
+      <tr>
+        <th>Retailer</th>
+        <th>Price</th>
+        <th>As Of</th>
+      </tr>
     </thead>
     <tbody>
       <tr *ngFor="let snap of latestOtherSources()">

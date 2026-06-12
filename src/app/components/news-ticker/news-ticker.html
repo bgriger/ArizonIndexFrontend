@@ -1,0 +1,15 @@
+<div class="ticker-wrapper">
+  <div class="ticker-label">MARKET NEWS</div>
+  <div class="ticker-track">
+    <div class="ticker-content">
+      @for (headline of headlines(); track $index) {
+        <span class="headline">{{ headline }}</span>
+        <span class="separator">•</span>
+      }
+      @for (headline of headlines(); track $index) {
+        <span class="headline">{{ headline }}</span>
+        <span class="separator">•</span>
+      }
+    </div>
+  </div>
+</div>

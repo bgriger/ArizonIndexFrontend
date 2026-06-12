@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { NgApexchartsModule, ApexAxisChartSeries, ApexChart, ApexXAxis, ApexYAxis, ApexStroke, ApexGrid, ApexTooltip, ApexFill } from 'ng-apexcharts';
+import { NgApexchartsModule, ApexDataLabels, ApexAxisChartSeries, ApexChart, ApexXAxis, ApexYAxis, ApexStroke, ApexGrid, ApexTooltip, ApexFill } from 'ng-apexcharts';
 import { PriceSnapshot } from '../../models/price-snapshot';
 
 @Component({
@@ -10,9 +10,10 @@ import { PriceSnapshot } from '../../models/price-snapshot';
 })
 export class PriceChart {
   snapshots = input<PriceSnapshot[]>([]);
+  seriesName = input<string>('Price');
 
   series = computed<ApexAxisChartSeries>(() => [{
-    name: 'AriZona Iced Tea (Fake)',
+    name: this.seriesName(),
     data: this.snapshots().map(s => ({
       x: new Date(s.timestamp).getTime(),
       y: s.price
@@ -50,6 +51,10 @@ export class PriceChart {
     width: 2,
     colors: ['#22c55e']
   };
+
+  dataLabels: ApexDataLabels = {
+  enabled: false
+};
 
   fill: ApexFill = {
     type: 'gradient',

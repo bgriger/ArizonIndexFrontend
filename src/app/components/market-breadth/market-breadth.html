@@ -1,0 +1,14 @@
+<div class="gauge-card">
+  <span class="title">Market Breadth</span>
+  @if (hasData()) {
+    <apx-chart
+      [series]="series()"
+      [chart]="chart"
+      [labels]="labels"
+      [colors]="colors"
+      [legend]="legend"
+    ></apx-chart>
+  } @else {
+    <p class="placeholder">Not enough data yet</p>
+  }
+</div>
