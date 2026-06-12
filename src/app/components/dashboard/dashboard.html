@@ -1,15 +1,11 @@
-<h1>AriZona Iced Tea Price Tracker</h1>
+<h1>Arizona Index</h1>
 <button (click)="capturePrice()">Capture Price</button>
 
-<section>
-  <h2>Kroger</h2>
-  <app-price-ticker [snapshots]="krogerHistory()" symbol="KR"></app-price-ticker>
-  <app-price-chart [snapshots]="krogerHistory()"></app-price-chart>
+<section class="tickers">
+  <app-price-ticker [snapshots]="marketIndexHistory()" symbol="AZN"></app-price-ticker>
 </section>
 
 <section>
-  <h2>Market Index</h2>
-  <app-price-ticker [snapshots]="marketIndexHistory()" symbol="MKTX"></app-price-ticker>
   <app-price-chart [snapshots]="marketIndexHistory()"></app-price-chart>
 </section>
 

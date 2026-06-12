@@ -4,19 +4,24 @@
   gap: 1rem;
   font-size: 1.5rem;
   padding: 1rem;
-  border: 1px solid #333;
+  background-color: #1f2937;
+  border-radius: 8px;
   margin-bottom: 1rem;
 }
 
 .symbol {
   font-weight: bold;
-  color: #888;
+  color: #9ca3af;
+}
+
+.price {
+  color: #f3f4f6;
 }
 
 .change.up {
-  color: #00ff00;
+  color: #22c55e;
 }
 
 .change.down {
-  color: #ff3333;
+  color: #ef4444;
 }

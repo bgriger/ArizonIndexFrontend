@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { NgApexchartsModule, ApexAxisChartSeries, ApexChart, ApexXAxis, ApexYAxis, ApexStroke, ApexGrid, ApexTooltip } from 'ng-apexcharts';
+import { NgApexchartsModule, ApexAxisChartSeries, ApexChart, ApexXAxis, ApexYAxis, ApexStroke, ApexGrid, ApexTooltip, ApexFill } from 'ng-apexcharts';
 import { PriceSnapshot } from '../../models/price-snapshot';
 
 @Component({
@@ -19,35 +19,60 @@ export class PriceChart {
     }))
   }]);
 
+  yaxis = computed<ApexYAxis>(() => {
+    const prices = this.snapshots().map(s => s.price);
+    const min = prices.length ? Math.min(...prices) : 0;
+    const max = prices.length ? Math.max(...prices) : 1;
+    const padding = Math.max((max - min) * 0.1, 0.05);
+
+    return {
+      min: Math.max(0, min - padding),
+      max: max + padding,
+      labels: {
+        formatter: (val: number) => `$${val.toFixed(3)}`,
+        style: { colors: '#9ca3af' }
+      }
+    };
+  });
+
   chart: ApexChart = {
-    type: 'line',
-    height: 400,
+    type: 'area',
+    height: 300,
     background: 'transparent',
-    foreColor: '#00ff00',
+    foreColor: '#9ca3af',
     toolbar: { show: false },
+    zoom: { enabled: false },
     animations: { enabled: true }
+  };
+
+  stroke: ApexStroke = {
+    curve: 'smooth',
+    width: 2,
+    colors: ['#22c55e']
+  };
+
+  fill: ApexFill = {
+    type: 'gradient',
+    gradient: {
+      shadeIntensity: 1,
+      opacityFrom: 0.35,
+      opacityTo: 0,
+      stops: [0, 100]
+    },
+    colors: ['#22c55e']
   };
 
   xaxis: ApexXAxis = {
     type: 'datetime',
-    labels: { style: { colors: '#00ff00' } }
-  };
-
-  yaxis: ApexYAxis = {
     labels: {
-      formatter: (val: number) => `$${val.toFixed(3)}`,
-      style: { colors: '#00ff00' }
+      style: { colors: '#9ca3af' },
+      datetimeFormatter: { hour: 'h:mm TT' }
     }
   };
 
-  stroke: ApexStroke = {
-    curve: 'straight',
-    width: 2,
-    colors: ['#00ff00']
-  };
-
   grid: ApexGrid = {
-    borderColor: '#333'
+    borderColor: '#374151',
+    strokeDashArray: 4
   };
 
   tooltip: ApexTooltip = {
