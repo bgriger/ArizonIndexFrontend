@@ -1,0 +1,12 @@
+@if (latest()) {
+  <div class="ticker">
+    <span class="symbol">{{ symbol() }}</span>
+    <span class="price">{{ latest()!.price | currency:'USD':'symbol':'1.3-3' }}</span>
+    <span class="change" [class.up]="isUp()" [class.down]="isDown()">
+      @if (isUp()) { ▲ }
+      @if (isDown()) { ▼ }
+      {{ change() | currency:'USD':'symbol':'1.3-3' }}
+      ({{ percentChange() | number:'1.2-2' }}%)
+    </span>
+  </div>
+}

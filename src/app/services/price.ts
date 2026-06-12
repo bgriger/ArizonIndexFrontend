@@ -11,8 +11,16 @@ export class PriceService {
 
   constructor(private http: HttpClient) { }
 
-  getHistory(): Observable<PriceSnapshot[]> {
-    return this.http.get<PriceSnapshot[]>(`${this.apiUrl}/history`);
+  getHistory(source?: string): Observable<PriceSnapshot[]> {
+  let url = `${this.apiUrl}/history`;
+  if (source) {
+    url += `?source=${encodeURIComponent(source)}`;
+  }
+  return this.http.get<PriceSnapshot[]>(url);
+  }
+
+getSources(): Observable<string[]> {
+  return this.http.get<string[]>(`${this.apiUrl}/sources`);
   }
 
   capture(): Observable<PriceSnapshot> {

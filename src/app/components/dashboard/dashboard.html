@@ -1,19 +1,30 @@
 <h1>AriZona Iced Tea Price Tracker</h1>
 <button (click)="capturePrice()">Capture Price</button>
-<app-price-chart [snapshots]="snapshots()"></app-price-chart>
-<table>
-  <thead>
-    <tr>
-      <th>Source</th>
-      <th>Price</th>
-      <th>Timestamp</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let snapshot of snapshots()">
-      <td>{{ snapshot.source }}</td>
-      <td>{{ snapshot.price | currency }}</td>
-      <td>{{ snapshot.timestamp | date:'short' }}</td>
-    </tr>
-  </tbody>
-</table>
+
+<section>
+  <h2>Kroger</h2>
+  <app-price-ticker [snapshots]="krogerHistory()" symbol="KR"></app-price-ticker>
+  <app-price-chart [snapshots]="krogerHistory()"></app-price-chart>
+</section>
+
+<section>
+  <h2>Market Index</h2>
+  <app-price-ticker [snapshots]="marketIndexHistory()" symbol="MKTX"></app-price-ticker>
+  <app-price-chart [snapshots]="marketIndexHistory()"></app-price-chart>
+</section>
+
+<section>
+  <h2>Market Basket (Latest)</h2>
+  <table>
+    <thead>
+      <tr><th>Retailer</th><th>Price</th><th>As Of</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let snap of latestOtherSources()">
+        <td>{{ snap.source }}</td>
+        <td>{{ snap.price | currency:'USD':'symbol':'1.3-3' }}</td>
+        <td>{{ snap.timestamp | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
