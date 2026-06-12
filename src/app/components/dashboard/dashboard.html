@@ -1,0 +1,19 @@
+<h1>AriZona Iced Tea Price Tracker</h1>
+<button (click)="capturePrice()">Capture Price</button>
+<app-price-chart [snapshots]="snapshots()"></app-price-chart>
+<table>
+  <thead>
+    <tr>
+      <th>Source</th>
+      <th>Price</th>
+      <th>Timestamp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let snapshot of snapshots()">
+      <td>{{ snapshot.source }}</td>
+      <td>{{ snapshot.price | currency }}</td>
+      <td>{{ snapshot.timestamp | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>
