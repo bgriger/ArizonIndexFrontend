@@ -7,3 +7,9 @@
 .donuts app-market-breadth {
   flex: 1;
 }
+
+:host {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+}

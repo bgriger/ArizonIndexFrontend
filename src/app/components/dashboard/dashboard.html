@@ -1,6 +1,9 @@
+<h1>Arizona Misery Index</h1>
+
 <app-news-ticker></app-news-ticker>
 
 <section class="tickers">
+  <app-recession-gauge [snapshots]="marketIndexHistory()"></app-recession-gauge>
   <app-price-ticker [snapshots]="marketIndexHistory()" symbol="AZN"></app-price-ticker>
 </section>
 

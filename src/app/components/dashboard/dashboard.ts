@@ -7,10 +7,11 @@ import { PriceChart } from '../price-chart/price-chart';
 import { SentimentGauge } from '../sentiment-gauge/sentiment-gauge';
 import { MarketBreadth } from '../market-breadth/market-breadth';
 import { NewsTicker } from '../news-ticker/news-ticker';
+import { RecessionGauge } from '../recession-gauge/recession-gauge';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, PriceTicker, PriceChart, SentimentGauge, MarketBreadth, NewsTicker],
+  imports: [CommonModule, PriceTicker, PriceChart, SentimentGauge, MarketBreadth, NewsTicker, RecessionGauge],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
