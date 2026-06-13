@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { PriceSnapshot } from '../models/price-snapshot';
+import { PagedResult, PriceSnapshot } from '../models/price-snapshot';
 
 @Injectable({
   providedIn: 'root'
@@ -12,15 +12,27 @@ export class PriceService {
   constructor(private http: HttpClient) { }
 
   getHistory(source?: string): Observable<PriceSnapshot[]> {
-  let url = `${this.apiUrl}/history`;
-  if (source) {
-    url += `?source=${encodeURIComponent(source)}`;
-  }
-  return this.http.get<PriceSnapshot[]>(url);
+    let url = `${this.apiUrl}/history`;
+    if (source) {
+      url += `?source=${encodeURIComponent(source)}`;
+    }
+    return this.http.get<PriceSnapshot[]>(url);
   }
 
-getSources(): Observable<string[]> {
-  return this.http.get<string[]>(`${this.apiUrl}/sources`);
+  getBasket(): Observable<PriceSnapshot[]> {
+    return this.http.get<PriceSnapshot[]>(`${this.apiUrl}/basket`);
+  }
+
+  getHistoryPaged(source?: string, page: number = 1, pageSize: number = 20): Observable<PagedResult<PriceSnapshot>> {
+    let url = `${this.apiUrl}/history/paged?page=${page}&pageSize=${pageSize}`;
+    if (source) {
+      url += `&source=${encodeURIComponent(source)}`;
+    }
+    return this.http.get<PagedResult<PriceSnapshot>>(url);
+  }
+
+  getSources(): Observable<string[]> {
+    return this.http.get<string[]>(`${this.apiUrl}/sources`);
   }
 
   capture(): Observable<PriceSnapshot> {

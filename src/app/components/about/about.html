@@ -1,0 +1,84 @@
+<a class="back-link" routerLink="/">← Back to Dashboard</a>
+
+<h1>About the Arizona Misery Index</h1>
+
+<section class="card">
+  <p>
+    AriZona Iced Tea has famously sold its 23oz cans for $0.99 since the
+    1990s — a price the company has held through multiple recessions,
+    supply chain crises, and rounds of tariffs. Because of this, the price
+    has become something of an informal economic indicator: if AriZona
+    ever raises it, things have gotten <em>bad</em>.
+  </p>
+  <p>
+    This dashboard takes that idea and runs with it — tracking the price
+    of AriZona Iced Tea across Kroger and a rotating basket of other
+    retailers, then presenting the results as a series of (mostly
+    tongue-in-cheek) market indices.
+  </p>
+</section>
+
+<section class="card">
+  <h2>What the metrics mean</h2>
+
+  <h3>Market Index (AZN / MKTX)</h3>
+  <p>
+    The average price across all retailers checked in a given run,
+    including Kroger. This is the "headline" number.
+  </p>
+
+  <h3>AZN-VIX (Volatility Index)</h3>
+  <p>
+    The standard deviation of all prices in a run — a "fear index" for a
+    product whose entire premise is not being volatile.
+  </p>
+
+  <h3>Recession Indicator</h3>
+  <p>
+    A gauge showing where the current Market Index sits relative to the
+    $0.99 baseline. Below $0.99 trends toward "No Recession"; above it
+    trends toward "Recession."
+  </p>
+
+  <h3>Market Sentiment</h3>
+  <p>
+    Looking at every recorded change in the Market Index over time, what
+    percentage were increases (Bullish), decreases (Bearish), or no
+    change (Neutral).
+  </p>
+
+  <h3>Market Breadth</h3>
+  <p>
+    For the most recent run, how many of the individual retailer prices
+    were above, below, or equal to that run's Market Index.
+  </p>
+
+  <h3>Price History</h3>
+  <p>
+    A raw, paginated table of every price recorded for Kroger and each
+    retailer, for anyone who wants to dig into the underlying data.
+  </p>
+</section>
+
+<section class="card disclaimer">
+  <p>
+    This is a satirical project. Retailer prices are pulled from automated
+    search results and may not reflect actual current prices. None of this
+    constitutes financial advice — though if AriZona ever does raise its
+    price, you'll see it here first.
+  </p>
+</section>
+
+<footer class="links">
+  <a href="mailto:you@example.com" aria-label="Email" title="Email">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+      <polyline points="22,6 12,13 2,6"></polyline>
+    </svg>
+  </a>
+  <a href="https://github.com/yourusername" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.11.81 2.25 0 1.635-.015 2.95-.015 3.385 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+    </svg>
+  </a>
+</footer>

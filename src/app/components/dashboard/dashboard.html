@@ -21,26 +21,11 @@
   <h2>Market Internals</h2>
   <div class="donuts">
     <app-sentiment-gauge [snapshots]="marketIndexHistory()"></app-sentiment-gauge>
-    <app-market-breadth [basket]="latestOtherSources()" [indexHistory]="marketIndexHistory()"></app-market-breadth>
+    <app-market-breadth [basket]="basketSnapshots()" [indexHistory]="marketIndexHistory()"></app-market-breadth>
   </div>
 </section>
 
 <section>
-  <h2>Market Basket (Latest)</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Retailer</th>
-        <th>Price</th>
-        <th>As Of</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let snap of latestOtherSources()">
-        <td>{{ snap.source }}</td>
-        <td>{{ snap.price | currency:'USD':'symbol':'1.3-3' }}</td>
-        <td>{{ snap.timestamp | date:'short' }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <h2>Price History</h2>
+  <app-price-history-table></app-price-history-table>
 </section>
