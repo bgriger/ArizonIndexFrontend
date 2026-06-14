@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: 1rem;
   background-color: #1f2937;
   border-radius: 8px;
@@ -16,4 +17,20 @@
 .placeholder {
   color: #9ca3af;
   padding: 2rem 0;
+}
+
+.sample-note {
+  display: block;
+  text-align: center;
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.chart-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
 }

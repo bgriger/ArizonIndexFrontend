@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PagedResult, PriceSnapshot } from '../models/price-snapshot';
+import { BreadthData } from '../components/market-breadth/market-breadth';
 
 @Injectable({
   providedIn: 'root'
@@ -19,8 +20,8 @@ export class PriceService {
     return this.http.get<PriceSnapshot[]>(url);
   }
 
-  getBasket(): Observable<PriceSnapshot[]> {
-    return this.http.get<PriceSnapshot[]>(`${this.apiUrl}/basket`);
+  getBreadth(): Observable<BreadthData> {
+    return this.http.get<BreadthData>(`${this.apiUrl}/breadth`);
   }
 
   getHistoryPaged(source?: string, page: number = 1, pageSize: number = 20): Observable<PagedResult<PriceSnapshot>> {

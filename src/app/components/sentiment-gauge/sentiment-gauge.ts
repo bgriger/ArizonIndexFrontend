@@ -11,19 +11,21 @@ import { PriceSnapshot } from '../../models/price-snapshot';
 export class SentimentGauge {
   snapshots = input<PriceSnapshot[]>([]);
 
+  private static readonly THRESHOLD = 0.02; // moves under half a cent count as flat
+
   counts = computed(() => {
     const data = this.snapshots();
     let bullish = 0, bearish = 0, neutral = 0;
-
     for (let i = 1; i < data.length; i++) {
       const diff = data[i].price - data[i - 1].price;
-      if (diff > 0) bullish++;
-      else if (diff < 0) bearish++;
+      if (diff > SentimentGauge.THRESHOLD) bullish++;
+      else if (diff < -SentimentGauge.THRESHOLD) bearish++;
       else neutral++;
     }
-
     return { bullish, neutral, bearish };
   });
+
+  comparedCount = computed(() => Math.max(0, this.snapshots().length - 1));
 
   hasData = computed(() => this.snapshots().length > 1);
 

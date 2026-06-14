@@ -1,7 +1,8 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PriceService } from '../../services/price';
 import { PriceSnapshot } from '../../models/price-snapshot';
+import { BreadthData } from '../market-breadth/market-breadth';
 import { PriceTicker } from '../price-ticker/price-ticker';
 import { PriceChart } from '../price-chart/price-chart';
 import { SentimentGauge } from '../sentiment-gauge/sentiment-gauge';
@@ -20,7 +21,7 @@ export class Dashboard implements OnInit {
   krogerHistory = signal<PriceSnapshot[]>([]);
   marketIndexHistory = signal<PriceSnapshot[]>([]);
   vixHistory = signal<PriceSnapshot[]>([]);
-  basketSnapshots = signal<PriceSnapshot[]>([]);
+  breadth = signal<BreadthData | null>(null);
 
   constructor(private priceService: PriceService) {}
 
@@ -32,7 +33,7 @@ export class Dashboard implements OnInit {
     this.priceService.getHistory('Kroger').subscribe(data => this.krogerHistory.set(data));
     this.priceService.getHistory('MarketIndex').subscribe(data => this.marketIndexHistory.set(data));
     this.priceService.getHistory('AZN-VIX').subscribe(data => this.vixHistory.set(data));
-    this.priceService.getBasket().subscribe(data => this.basketSnapshots.set(data));
+    this.priceService.getBreadth().subscribe(data => this.breadth.set(data));
   }
 
   capturePrice(): void {

@@ -1,4 +1,15 @@
 <div class="history-table">
+  <div class="table-controls">
+    <div class="page-size">
+      <label for="pageSize">Rows per page:</label>
+      <select id="pageSize" (change)="setPageSize(+$any($event.target).value)">
+        @for (size of pageSizeOptions; track size) {
+          <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
   <table>
     <thead>
       <tr><th>Source</th><th>Price</th><th>Timestamp</th></tr>

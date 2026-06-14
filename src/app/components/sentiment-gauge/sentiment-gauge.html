@@ -8,6 +8,7 @@
       [colors]="colors"
       [legend]="legend"
     ></apx-chart>
+    <span class="sample-note">based on {{ comparedCount() }} period-over-period change{{ comparedCount() === 1 ? '' : 's' }}</span>
   } @else {
     <p class="placeholder">Not enough data yet</p>
   }

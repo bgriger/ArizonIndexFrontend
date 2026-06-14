@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { PriceSnapshot } from '../../models/price-snapshot';
 
 const BASELINE = 0.99;
-const RANGE = 0.30; // +/- 30 cents maps to the full 0-100% bar
+const RANGE = 0.15; // +/- 30 cents maps to the full 0-100% bar
 
 @Component({
   selector: 'app-recession-gauge',

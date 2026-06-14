@@ -1,13 +1,18 @@
 <div class="gauge-card">
   <span class="title">Market Breadth</span>
   @if (hasData()) {
+    <div class="chart-body">
     <apx-chart
       [series]="series()"
       [chart]="chart"
-      [labels]="labels"
       [colors]="colors"
+      [plotOptions]="plotOptions"
+      [dataLabels]="dataLabels"
+      [xaxis]="xaxis"
       [legend]="legend"
     ></apx-chart>
+    <span class="sample-note">based on {{ comparedCount() }} retailer{{ comparedCount() === 1 ? '' : 's' }} vs. ~24h ago</span>
+    </div>
   } @else {
     <p class="placeholder">Not enough data yet</p>
   }

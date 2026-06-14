@@ -13,9 +13,11 @@ export class PriceHistoryTable implements OnInit {
   items = signal<PriceSnapshot[]>([]);
   page = signal(1);
   totalCount = signal(0);
-  pageSize = 20;
+  pageSize = signal(10);
 
-  totalPages = computed(() => Math.max(1, Math.ceil(this.totalCount() / this.pageSize)));
+  pageSizeOptions = [10, 20, 50, 100];
+
+  totalPages = computed(() => Math.max(1, Math.ceil(this.totalCount() / this.pageSize())));
 
   constructor(private priceService: PriceService) {}
 
@@ -24,10 +26,16 @@ export class PriceHistoryTable implements OnInit {
   }
 
   loadPage(): void {
-    this.priceService.getHistoryPaged(undefined, this.page(), this.pageSize).subscribe(result => {
+    this.priceService.getHistoryPaged(undefined, this.page(), this.pageSize()).subscribe(result => {
       this.items.set(result.items);
       this.totalCount.set(result.totalCount);
     });
+  }
+
+  setPageSize(size: number): void {
+    this.pageSize.set(size);
+    this.page.set(1); // reset to first page so we don't land past the end
+    this.loadPage();
   }
 
   nextPage(): void {

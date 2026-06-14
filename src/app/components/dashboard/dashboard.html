@@ -1,4 +1,4 @@
-<h1>Arizona Misery Index</h1>
+
 
 <app-news-ticker></app-news-ticker>
 
@@ -21,7 +21,7 @@
   <h2>Market Internals</h2>
   <div class="donuts">
     <app-sentiment-gauge [snapshots]="marketIndexHistory()"></app-sentiment-gauge>
-    <app-market-breadth [basket]="basketSnapshots()" [indexHistory]="marketIndexHistory()"></app-market-breadth>
+    <app-market-breadth [breadth]="breadth()"></app-market-breadth>
   </div>
 </section>
 

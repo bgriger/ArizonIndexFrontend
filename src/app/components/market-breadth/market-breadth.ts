@@ -1,6 +1,12 @@
 import { Component, computed, input } from '@angular/core';
-import { NgApexchartsModule, ApexChart, ApexLegend } from 'ng-apexcharts';
-import { PriceSnapshot } from '../../models/price-snapshot';
+import { NgApexchartsModule, ApexChart, ApexLegend, ApexPlotOptions, ApexXAxis, ApexDataLabels } from 'ng-apexcharts';
+
+export interface BreadthData {
+  advancers: number;
+  unchanged: number;
+  decliners: number;
+  comparedCount: number;
+}
 
 @Component({
   selector: 'app-market-breadth',
@@ -9,45 +15,53 @@ import { PriceSnapshot } from '../../models/price-snapshot';
   styleUrl: './market-breadth.scss'
 })
 export class MarketBreadth {
-  basket = input<PriceSnapshot[]>([]);
-  indexHistory = input<PriceSnapshot[]>([]);
+  breadth = input<BreadthData | null>(null);
 
-  indexPrice = computed(() => {
-    const data = this.indexHistory();
-    return data.length > 0 ? data[data.length - 1].price : null;
+  hasData = computed(() => {
+    const b = this.breadth();
+    return b !== null && b.comparedCount >= 1;
   });
 
-  counts = computed(() => {
-    const index = this.indexPrice();
-    const basket = this.basket();
-    let advancers = 0, decliners = 0, unchanged = 0;
+  comparedCount = computed(() => this.breadth()?.comparedCount ?? 0);
 
-    if (index === null) return { advancers, unchanged, decliners };
-
-    for (const item of basket) {
-      if (item.price > index) advancers++;
-      else if (item.price < index) decliners++;
-      else unchanged++;
-    }
-
-    return { advancers, unchanged, decliners };
+  series = computed(() => {
+    const b = this.breadth();
+    return [
+      { name: 'Advancers', data: [b?.advancers ?? 0] },
+      { name: 'Unchanged', data: [b?.unchanged ?? 0] },
+      { name: 'Decliners', data: [b?.decliners ?? 0] }
+    ];
   });
 
-  hasData = computed(() => this.basket().length > 0 && this.indexPrice() !== null);
-
-  series = computed<number[]>(() => {
-    const c = this.counts();
-    return [c.advancers, c.unchanged, c.decliners];
-  });
-
-  labels = ['Advancers', 'Unchanged', 'Decliners'];
   colors = ['#22c55e', '#9ca3af', '#ef4444'];
 
   chart: ApexChart = {
-    type: 'donut',
-    height: 240,
+    type: 'bar',
+    height: 120,
+    stacked: true,
+    stackType: '100%',
     background: 'transparent',
-    foreColor: '#9ca3af'
+    foreColor: '#9ca3af',
+    toolbar: { show: false }
+  };
+
+  plotOptions: ApexPlotOptions = {
+    bar: {
+      horizontal: true,
+      barHeight: '45%'
+    }
+  };
+
+  dataLabels: ApexDataLabels = {
+    enabled: true,
+    formatter: (val: number) => val > 0 ? `${Math.round(val)}%` : ''
+  };
+
+  xaxis: ApexXAxis = {
+    categories: ['Breadth'],
+    labels: { show: false },
+    axisBorder: { show: false },
+    axisTicks: { show: false }
   };
 
   legend: ApexLegend = {
