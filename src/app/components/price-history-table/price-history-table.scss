@@ -33,3 +33,54 @@
     padding: 0.25rem 0.5rem;
   }
 }
+
+.history-table {
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  thead th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #374151;
+  }
+
+  tbody td {
+    padding: 0.7rem 1rem;
+    color: #d1d5db;
+    border-bottom: 1px solid #1f2937;
+  }
+
+  // zebra striping for scan-ability
+  tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  tbody tr:hover {
+    background-color: rgba(34, 197, 94, 0.06);
+  }
+
+  // price column: right-aligned, mono, brighter — numbers read better aligned
+  tbody td:nth-child(2) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #f3f4f6;
+    font-weight: 500;
+  }
+
+  thead th:nth-child(2) {
+    text-align: right;
+  }
+
+  // timestamp column: muted, it's secondary info
+  tbody td:nth-child(3) {
+    color: #9ca3af;
+  }
+}

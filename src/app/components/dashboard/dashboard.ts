@@ -10,10 +10,11 @@ import { MarketBreadth } from '../market-breadth/market-breadth';
 import { NewsTicker } from '../news-ticker/news-ticker';
 import { RecessionGauge } from '../recession-gauge/recession-gauge';
 import { PriceHistoryTable } from '../price-history-table/price-history-table';
+import { PriceScatter } from '../price-scatter/price-scatter';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, PriceTicker, PriceChart, SentimentGauge, MarketBreadth, NewsTicker, RecessionGauge, PriceHistoryTable],
+  imports: [CommonModule, PriceTicker, PriceChart, SentimentGauge, MarketBreadth, NewsTicker, RecessionGauge, PriceHistoryTable, PriceScatter],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

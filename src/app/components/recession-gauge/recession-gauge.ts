@@ -27,16 +27,16 @@ export class RecessionGauge {
 
   status = computed(() => {
     const diff = this.latest() - BASELINE;
-    if (diff > 0.05) return 'RECESSION ALERT';
-    if (diff > 0) return 'ELEVATED';
-    if (diff < -0.05) return 'ALL CLEAR';
-    return 'STABLE';
+    if (diff > 0.05) return 'High Inflation';
+    if (diff > 0) return 'Inflation';
+    if (diff < -0.05) return 'clear';
+    return 'stable';
   });
 
   statusClass = computed(() => {
     const diff = this.latest() - BASELINE;
-    if (diff > 0.05) return 'alert';
-    if (diff > 0) return 'elevated';
+    if (diff > 0.05) return 'High Deflation';
+    if (diff > 0) return 'Deflation';
     if (diff < -0.05) return 'clear';
     return 'stable';
   });

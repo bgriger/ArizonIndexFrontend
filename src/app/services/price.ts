@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PagedResult, PriceSnapshot } from '../models/price-snapshot';
 import { BreadthData } from '../components/market-breadth/market-breadth';
@@ -12,12 +12,12 @@ export class PriceService {
 
   constructor(private http: HttpClient) { }
 
-  getHistory(source?: string): Observable<PriceSnapshot[]> {
-    let url = `${this.apiUrl}/history`;
-    if (source) {
-      url += `?source=${encodeURIComponent(source)}`;
-    }
-    return this.http.get<PriceSnapshot[]>(url);
+  getHistory(source?: string, from?: string, to?: string): Observable<PriceSnapshot[]> {
+    let params = new HttpParams();
+    if (source) params = params.set('source', source);
+    if (from) params = params.set('from', from);
+    if (to) params = params.set('to', to);
+    return this.http.get<PriceSnapshot[]>(`${this.apiUrl}/history`, { params });
   }
 
   getBreadth(): Observable<BreadthData> {

@@ -1,36 +1,59 @@
-
 <section class="card">
   <h2>What the metrics mean</h2>
 
   <h3>Market Index (AZN)</h3>
   <p>
-    The average price across all retailers checked in a given run. This is the "headline" number.
+    The headline number. On each run we query Google Shopping for AriZona
+    single cans, keep the first ten results that fall between $0.50 and
+    $2.00, add in the Kroger price, and take the arithmetic mean of all of
+    them. That average is the Market Index for that run.
   </p>
 
   <h3>AZN-VIX (Volatility Index)</h3>
   <p>
-    The standard deviation of all prices in a run — a "fear index."
+    A "fear index" measuring how much retailers disagree on price within a
+    single run. We take the same set of prices used for the Market Index
+    and compute the population standard deviation: the average distance of
+    each price from the run's mean. When every retailer charges about the
+    same, AZN-VIX sits near zero; when prices spread out, it climbs.
   </p>
 
-  <h3>Recession Indicator</h3>
+  <h3>Inflation Indicator</h3>
   <p>
     A gauge showing where the current Market Index sits relative to the
-    $0.99 baseline. Higher prices trend toward "Recession"; lower prices
-    trend toward "No Recession."
+    $0.99 baseline. Higher prices push the needle toward "Inflation";
+    lower prices push it toward "No Inflation." The needle position scales
+    with how far the current price has drifted from the baseline.
   </p>
 
   <h3>Market Sentiment</h3>
   <p>
-    Looking at every recorded change in the Market Index over time, what
-    percentage were increases (Bullish), decreases (Bearish), or
-    effectively flat — a change of less than half a cent (Neutral).
+    A look at direction over time. We walk the full history of Market Index
+    values in order and compare each run to the one before it. An increase
+    counts as Bullish, a decrease as Bearish, and a change of less than half
+    a cent as effectively flat (Neutral). The donut shows what share of all
+    those run over run changes fell into each bucket.
   </p>
 
   <h3>Market Breadth</h3>
   <p>
-    For each retailer in the most recent run, whether its price rose,
-    fell, or held steady compared to roughly 24 hours earlier
-    (Advancers, Decliners, Unchanged).
+    A snapshot of how widely a move is shared. For each retailer in the most
+    recent run, we find that same retailer's price from roughly 24 hours
+    earlier and compare. If the price rose it counts as an Advancer, if it
+    fell a Decliner, and if it held steady, Unchanged. Retailers with no
+    reading from a day ago are skipped, so the count reflects only retailers
+    we can actually compare.
+  </p>
+
+  <h3>Retailer Price Scatter</h3>
+  <p>
+    Every individual retailer price from the last three months, plotted as a
+    point at the time it was recorded. Unlike the Market Index, which
+    collapses each run into a single average, the scatter shows the full
+    spread of what retailers actually charge. The line running through the
+    cloud is a least squares regression fit: the straight line that minimizes
+    the total squared distance to every point, summarizing the overall price
+    trend across the whole window.
   </p>
 
   <h3>Price History</h3>
