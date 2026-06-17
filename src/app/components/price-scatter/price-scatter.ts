@@ -1,5 +1,5 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
-import { NgApexchartsModule, ApexChart, ApexAxisChartSeries, ApexXAxis, ApexYAxis, ApexLegend, ApexMarkers, ApexStroke } from 'ng-apexcharts';
+import { NgApexchartsModule, ApexChart, ApexAxisChartSeries, ApexXAxis, ApexYAxis, ApexLegend, ApexMarkers, ApexStroke, ApexTooltip } from 'ng-apexcharts';
 import { PriceService } from '../../services/price';
 import { PriceSnapshot } from '../../models/price-snapshot';
 
@@ -11,7 +11,6 @@ import { PriceSnapshot } from '../../models/price-snapshot';
 })
 export class PriceScatter implements OnInit {
   private rows = signal<PriceSnapshot[]>([]);
-
   private excluded = ['MarketIndex', 'AZN-VIX'];
 
   constructor(private priceService: PriceService) {}
@@ -23,34 +22,27 @@ export class PriceScatter implements OnInit {
 
   hasData = computed(() => this.points().length >= 2);
 
-  // raw retailer points as [timestampMs, price]
   private points = computed<[number, number][]>(() =>
     this.rows()
       .filter(r => !this.excluded.includes(r.source))
       .map(r => [new Date(r.timestamp).getTime(), r.price])
   );
 
-  // least-squares fit over the points, returns two endpoints for the line
   private regressionLine = computed<[number, number][]>(() => {
     const pts = this.points();
     if (pts.length < 2) return [];
-
     const n = pts.length;
     const sumX = pts.reduce((a, [x]) => a + x, 0);
     const sumY = pts.reduce((a, [, y]) => a + y, 0);
     const sumXY = pts.reduce((a, [x, y]) => a + x * y, 0);
     const sumXX = pts.reduce((a, [x]) => a + x * x, 0);
-
     const denom = n * sumXX - sumX * sumX;
     if (denom === 0) return [];
-
     const slope = (n * sumXY - sumX * sumY) / denom;
     const intercept = (sumY - slope * sumX) / n;
-
     const xs = pts.map(([x]) => x);
     const minX = Math.min(...xs);
     const maxX = Math.max(...xs);
-
     return [
       [minX, slope * minX + intercept],
       [maxX, slope * maxX + intercept]
@@ -72,13 +64,18 @@ export class PriceScatter implements OnInit {
   };
 
   stroke: ApexStroke = {
-  width: [0, 2],
-  curve: 'straight'
-};
+    width: [0, 2],
+    curve: 'straight'
+  };
 
   colors = ['#22c55e', '#ef4444'];
 
   markers: ApexMarkers = { size: [4, 0] };
+
+  tooltip: ApexTooltip = {
+    shared: false,
+    intersect: true
+  };
 
   xaxis: ApexXAxis = {
     type: 'datetime',
