@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class NewsService {
-  private readonly apiUrl = 'http://localhost:5242/api/news';
+  private readonly apiUrl = '/api/news';
 
   constructor(private http: HttpClient) {}
 

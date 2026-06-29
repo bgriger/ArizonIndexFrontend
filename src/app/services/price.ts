@@ -8,7 +8,7 @@ import { BreadthData } from '../components/market-breadth/market-breadth';
   providedIn: 'root'
 })
 export class PriceService {
-  private readonly apiUrl = 'http://localhost:5242/api/prices';
+  private readonly apiUrl = '/api/prices';
 
   constructor(private http: HttpClient) { }
 
