@@ -11,7 +11,8 @@
 .donuts app-sentiment-gauge,
 .donuts app-market-breadth {
   flex: 1 1 0;
-  display: flex; /* let the host pass height down to the card */
+  min-width: 0;
+  display: flex;
 }
 
 :host {
