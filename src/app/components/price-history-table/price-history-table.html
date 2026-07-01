@@ -9,7 +9,7 @@
       </select>
     </div>
   </div>
-
+  <div class="table-scroll">
   <table>
     <thead>
       <tr><th>Source</th><th>Price</th><th>Timestamp</th></tr>
@@ -24,6 +24,7 @@
       }
     </tbody>
   </table>
+  </div>
 
   <div class="pagination">
     <button (click)="prevPage()" [disabled]="page() <= 1">Previous</button>

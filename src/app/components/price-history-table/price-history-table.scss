@@ -74,3 +74,8 @@
     color: var(--text-secondary);
   }
 }
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
