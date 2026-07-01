@@ -50,9 +50,9 @@ export class PriceScatter implements OnInit {
   });
 
   series = computed<ApexAxisChartSeries>(() => [
-    { name: 'Retailer prices', type: 'scatter', data: this.points() },
-    { name: 'Trend', type: 'line', data: this.regressionLine() }
-  ]);
+  { name: 'Retailer prices', type: 'scatter', data: this.points(), zIndex: 1 },
+  { name: 'Trend', type: 'line', data: this.regressionLine(), zIndex: 2 }
+]);
 
   chart: ApexChart = {
     type: 'line',
@@ -61,14 +61,14 @@ export class PriceScatter implements OnInit {
     foreColor: '#8b8d93',
     fontFamily: 'var(--font-mono)',
     toolbar: { show: false },
-    zoom: { enabled: true, type: 'xy' }
+    zoom: { enabled: false }
   };
   stroke: ApexStroke = {
-    width: [0, 1.5],
+    width: [0, 3],
     curve: 'straight'
   };
-  colors = ['#00c805', '#8b8d93'];
-  markers: ApexMarkers = { size: [3, 0] };
+  colors = ['#00c805', '#5b9fff'];
+  markers: ApexMarkers = { size: [2, 0], fillOpacity: 0.6 };
   tooltip: ApexTooltip = {
     theme: 'dark',
     shared: false,

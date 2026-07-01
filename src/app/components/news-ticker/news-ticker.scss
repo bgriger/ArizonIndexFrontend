@@ -39,6 +39,7 @@
   font-family: var(--font-mono);
   font-size: 0.9rem;
   padding: 0 0.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 .separator {
   color: var(--accent);
