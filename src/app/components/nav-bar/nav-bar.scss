@@ -2,75 +2,73 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  //padding: 0 1rem;
-  //background-color: #1f2937;
-  border-radius: 8px;
-  margin-bottom: 1rem;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.5rem;
   position: relative;
 }
-
-.brand {
-  color: #f3f4f6;
-  font-weight: bold;
+h1 {
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
-
 .menu-wrapper {
   position: relative;
   margin-left: auto;
 }
-
 .menu-button {
   background-color: transparent;
-  color: #9ca3af;
-  border: 1px solid #374151;
-  border-radius: 6px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
 }
-
 .menu-button:hover {
-  color: #f3f4f6;
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
 }
-
 .dropdown {
   position: absolute;
   right: 0;
   top: calc(100% + 0.5rem);
-  background-color: #1f2937;
-  border: 1px solid #374151;
-  border-radius: 6px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
-  min-width: 140px;
+  min-width: 160px;
   overflow: hidden;
   z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
-
 .dropdown a {
-  padding: 0.5rem 1rem;
-  color: #9ca3af;
+  padding: 0.625rem 1rem;
+  color: var(--text-secondary);
   text-decoration: none;
+  font-size: 0.9rem;
 }
-
 .dropdown a:hover {
-  background-color: #374151;
-  color: #f3f4f6;
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
 }
-
 .dropdown a.active {
-  color: #22c55e;
+  color: var(--accent);
 }
-
 @media (min-width: 768px) {
   .dropdown {
     min-width: 200px;
   }
-
   .dropdown a {
     padding: 0.75rem 1.25rem;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
   }
 }
+

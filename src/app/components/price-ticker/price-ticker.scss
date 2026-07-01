@@ -2,26 +2,32 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 1.5rem;
   padding: 1rem;
-  background-color: #1f2937;
-  border-radius: 8px;
-  margin-bottom: 1rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
 }
-
 .symbol {
-  font-weight: bold;
-  color: #9ca3af;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
 }
-
 .price {
-  color: #f3f4f6;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
-
+.change {
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
 .change.up {
-  color: #22c55e;
+  color: var(--up);
 }
-
 .change.down {
-  color: #ef4444;
+  color: var(--down);
 }

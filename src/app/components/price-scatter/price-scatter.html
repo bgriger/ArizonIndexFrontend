@@ -1,9 +1,7 @@
-<div class="scatter-card">
-    <h2>Retailer Prices (last 3 months)</h2>
-    @if (hasData()) {
-    <apx-chart [series]="series()" [chart]="chart" [colors]="colors" [markers]="markers" [stroke]="stroke"
-        [tooltip]="tooltip" [xaxis]="xaxis" [yaxis]="yaxis" [legend]="legend"></apx-chart>
-    } @else {
-    <p class="placeholder">Not enough data yet</p>
-    }
-</div>
+<h2>Retailer Prices (last 7 days)</h2>
+@if (hasData()) {
+  <apx-chart [series]="series()" [chart]="chart" [colors]="colors" [markers]="markers" [stroke]="stroke"
+    [tooltip]="tooltip" [xaxis]="xaxis" [yaxis]="yaxis" [legend]="legend"></apx-chart>
+} @else {
+  <p class="placeholder">Not enough data yet</p>
+}

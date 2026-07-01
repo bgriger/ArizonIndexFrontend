@@ -1,40 +1,45 @@
 <section class="card">
+  <h2>About the Arizona Index</h2>
+  <p>
+    This project tracks the price of AriZona Iced Tea's 23 oz can across a
+    range of retailers, checking in every few hours and charting the results
+    with the tools of a financial market dashboard.
+  </p>
+  <p>
+    Every run collects the current price of a single can from each retailer
+    and derives a set of market style metrics from those readings. Here is
+    what each one means.
+  </p>
   <h2>What the metrics mean</h2>
-
   <h3>Market Index (AZN)</h3>
   <p>
-    The headline number. On each run we query Google Shopping for AriZona
-    single cans, keep the first ten results that fall between $0.50 and
-    $2.00, add in the Kroger price, and take the arithmetic mean of all of
-    them. That average is the Market Index for that run.
+    The headline number. On each run we gather single can prices from across
+    retailers, keep the ones that fall within a sensible price range, and take
+    the arithmetic mean of them. That average is the Market Index for that run.
   </p>
-
   <h3>AZN-VIX (Volatility Index)</h3>
   <p>
     A "fear index" measuring how much retailers disagree on price within a
-    single run. We take the same set of prices used for the Market Index
-    and compute the population standard deviation: the average distance of
-    each price from the run's mean. When every retailer charges about the
-    same, AZN-VIX sits near zero; when prices spread out, it climbs.
+    single run. We take the same set of prices used for the Market Index and
+    compute the population standard deviation: the average distance of each
+    price from the run's mean. When every retailer charges about the same,
+    AZN-VIX sits near zero; when prices spread out, it climbs.
   </p>
-
   <h3>Inflation Indicator</h3>
   <p>
-    A gauge showing where the current Market Index sits relative to the
-    $0.99 baseline. Higher prices push the needle toward "Inflation";
-    lower prices push it toward "No Inflation." The needle position scales
-    with how far the current price has drifted from the baseline.
+    A gauge showing where the current Market Index sits relative to the 99
+    cent baseline. Higher prices push the needle toward "Inflation"; lower
+    prices push it toward "No Inflation." The needle position scales with how
+    far the current price has drifted from the baseline.
   </p>
-
   <h3>Market Sentiment</h3>
   <p>
     A look at direction over time. We walk the full history of Market Index
     values in order and compare each run to the one before it. An increase
-    counts as Bullish, a decrease as Bearish, and a change of less than half
-    a cent as effectively flat (Neutral). The donut shows what share of all
+    counts as Bullish, a decrease as Bearish, and a change of less than half a
+    cent as effectively flat (Neutral). The donut shows what share of all
     those run over run changes fell into each bucket.
   </p>
-
   <h3>Market Breadth</h3>
   <p>
     A snapshot of how widely a move is shared. For each retailer in the most
@@ -44,22 +49,20 @@
     reading from a day ago are skipped, so the count reflects only retailers
     we can actually compare.
   </p>
-
   <h3>Retailer Price Scatter</h3>
   <p>
-    Every individual retailer price from the last three months, plotted as a
-    point at the time it was recorded. Unlike the Market Index, which
-    collapses each run into a single average, the scatter shows the full
-    spread of what retailers actually charge. The line running through the
-    cloud is a least squares regression fit: the straight line that minimizes
-    the total squared distance to every point, summarizing the overall price
-    trend across the whole window.
+    Every individual retailer price from the last 7 days, plotted as a point
+    at the time it was recorded. Unlike the Market Index, which collapses each
+    run into a single average, the scatter shows the full spread of what
+    retailers actually charge. The line running through the cloud is a least
+    squares regression fit: the straight line that minimizes the total squared
+    distance to every point, summarizing the overall price trend across the
+    window.
   </p>
-
   <h3>Price History</h3>
   <p>
-    A raw, paginated table of every price recorded for Kroger and each
-    retailer, for anyone who wants to dig into the underlying data.
+    A raw, paginated table of every price recorded across retailers, for
+    anyone who wants to dig into the underlying data.
   </p>
 </section>
 

@@ -33,39 +33,37 @@ export class MarketBreadth {
     ];
   });
 
-  colors = ['#22c55e', '#9ca3af', '#ef4444'];
-
+  colors = ['#00c805', '#8b8d93', '#ff5000'];
   chart: ApexChart = {
     type: 'bar',
     height: 120,
     stacked: true,
     stackType: '100%',
     background: 'transparent',
-    foreColor: '#9ca3af',
+    foreColor: '#8b8d93',
+    fontFamily: 'var(--font-mono)',
     toolbar: { show: false }
   };
-
   plotOptions: ApexPlotOptions = {
     bar: {
       horizontal: true,
       barHeight: '45%'
     }
   };
-
   dataLabels: ApexDataLabels = {
     enabled: true,
+    style: { fontFamily: 'var(--font-mono)', fontSize: '11px' },
     formatter: (val: number) => val > 0 ? `${Math.round(val)}%` : ''
   };
-
   xaxis: ApexXAxis = {
     categories: ['Breadth'],
     labels: { show: false },
     axisBorder: { show: false },
     axisTicks: { show: false }
   };
-
   legend: ApexLegend = {
     position: 'bottom',
-    labels: { colors: '#9ca3af' }
+    labels: { colors: '#8b8d93' },
+    fontFamily: 'var(--font-mono)'
   };
 }

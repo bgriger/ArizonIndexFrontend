@@ -35,17 +35,17 @@ export class SentimentGauge {
   });
 
   labels = ['Bullish', 'Neutral', 'Bearish'];
-  colors = ['#22c55e', '#9ca3af', '#ef4444'];
-
-  chart: ApexChart = {
-    type: 'donut',
-    height: 240,
-    background: 'transparent',
-    foreColor: '#9ca3af'
-  };
-
-  legend: ApexLegend = {
-    position: 'bottom',
-    labels: { colors: '#9ca3af' }
-  };
+  colors = ['#00c805', '#8b8d93', '#ff5000'];
+chart: ApexChart = {
+  type: 'donut',
+  height: 240,
+  background: 'transparent',
+  foreColor: '#8b8d93',
+  fontFamily: 'var(--font-mono)'
+};
+legend: ApexLegend = {
+  position: 'bottom',
+  labels: { colors: '#8b8d93' },
+  fontFamily: 'var(--font-mono)'
+};
 }

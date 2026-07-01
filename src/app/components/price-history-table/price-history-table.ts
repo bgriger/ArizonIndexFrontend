@@ -13,7 +13,7 @@ export class PriceHistoryTable implements OnInit {
   items = signal<PriceSnapshot[]>([]);
   page = signal(1);
   totalCount = signal(0);
-  pageSize = signal(10);
+  pageSize = signal(20);
 
   pageSizeOptions = [10, 20, 50, 100];
 

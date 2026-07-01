@@ -1,35 +1,30 @@
 
 
-<app-news-ticker></app-news-ticker>
+<section class="full-width">
+  <app-news-ticker></app-news-ticker>
+</section>
 
-<section class="tickers">
+<section class="tickers full-width">
   <app-recession-gauge [snapshots]="marketIndexHistory()"></app-recession-gauge>
   <app-price-ticker [snapshots]="marketIndexHistory()" symbol="AZN"></app-price-ticker>
 </section>
 
 <section>
-  <h2>Market Index</h2>
   <app-price-chart [snapshots]="marketIndexHistory()" seriesName="Market Index"></app-price-chart>
 </section>
 
 <section>
-  <app-price-scatter></app-price-scatter>
-</section>
-
-<section>
-  <h2>AZN-VIX (Volatility Index)</h2>
   <app-price-chart [snapshots]="vixHistory()" seriesName="AZN-VIX"></app-price-chart>
 </section>
 
-<section>
-  <h2>Market Internals</h2>
+<section class="full-width">
   <div class="donuts">
     <app-sentiment-gauge [snapshots]="marketIndexHistory()"></app-sentiment-gauge>
     <app-market-breadth [breadth]="breadth()"></app-market-breadth>
   </div>
 </section>
 
-<section>
-  <h2>Price History</h2>
-  <app-price-history-table></app-price-history-table>
+<section class="full-width">
+  <app-price-scatter></app-price-scatter>
 </section>
+

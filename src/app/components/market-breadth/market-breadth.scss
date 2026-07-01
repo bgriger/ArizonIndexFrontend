@@ -4,29 +4,30 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background-color: #1f2937;
-  border-radius: 8px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   flex: 1;
 }
-
 .title {
-  font-size: 0.875rem;
-  color: #9ca3af;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
 }
-
 .placeholder {
-  color: #9ca3af;
+  color: var(--text-secondary);
   padding: 2rem 0;
 }
-
 .sample-note {
   display: block;
   text-align: center;
   font-size: 0.7rem;
-  color: #6b7280;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
   margin-top: 0.25rem;
 }
-
 .chart-body {
   flex: 1;
   display: flex;

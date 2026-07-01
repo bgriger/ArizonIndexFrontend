@@ -64,7 +64,8 @@
               "buildTarget": "ArizonaTrackerFrontend:build:production"
             },
             "development": {
-              "buildTarget": "ArizonaTrackerFrontend:build:development"
+              "buildTarget": "ArizonaTrackerFrontend:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

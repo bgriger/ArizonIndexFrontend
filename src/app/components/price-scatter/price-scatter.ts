@@ -13,10 +13,10 @@ export class PriceScatter implements OnInit {
   private rows = signal<PriceSnapshot[]>([]);
   private excluded = ['MarketIndex', 'AZN-VIX'];
 
-  constructor(private priceService: PriceService) {}
+  constructor(private priceService: PriceService) { }
 
   ngOnInit(): void {
-    const from = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+    const from = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     this.priceService.getHistory(undefined, from).subscribe(data => this.rows.set(data));
   }
 
@@ -58,36 +58,38 @@ export class PriceScatter implements OnInit {
     type: 'line',
     height: 360,
     background: 'transparent',
-    foreColor: '#9ca3af',
+    foreColor: '#8b8d93',
+    fontFamily: 'var(--font-mono)',
     toolbar: { show: false },
     zoom: { enabled: true, type: 'xy' }
   };
-
   stroke: ApexStroke = {
-    width: [0, 2],
+    width: [0, 1.5],
     curve: 'straight'
   };
-
-  colors = ['#22c55e', '#ef4444'];
-
-  markers: ApexMarkers = { size: [4, 0] };
-
+  colors = ['#00c805', '#8b8d93'];
+  markers: ApexMarkers = { size: [3, 0] };
   tooltip: ApexTooltip = {
+    theme: 'dark',
     shared: false,
     intersect: true
   };
-
   xaxis: ApexXAxis = {
     type: 'datetime',
-    labels: { datetimeUTC: true }
+    labels: {
+      datetimeUTC: true,
+      style: { colors: '#8b8d93', fontFamily: 'var(--font-mono)', fontSize: '11px' }
+    }
   };
-
   yaxis: ApexYAxis = {
-    labels: { formatter: (v: number) => `$${v.toFixed(2)}` }
+    labels: {
+      formatter: (v: number) => `$${v.toFixed(2)}`,
+      style: { colors: '#8b8d93', fontFamily: 'var(--font-mono)', fontSize: '11px' }
+    }
   };
-
   legend: ApexLegend = {
     position: 'bottom',
-    labels: { colors: '#9ca3af' }
+    labels: { colors: '#8b8d93' },
+    fontFamily: 'var(--font-mono)'
   };
 }

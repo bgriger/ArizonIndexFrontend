@@ -1,7 +1,11 @@
 .donuts {
   display: flex;
-  gap: 1rem;
-  align-items: stretch; /* explicit, though it's the default */
+  gap: 0.5rem;
+  align-items: stretch;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
 }
 
 .donuts app-sentiment-gauge,
@@ -10,3 +14,22 @@
   display: flex; /* let the host pass height down to the card */
 }
 
+:host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+
+  > section {
+    min-width: 0;
+  }
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  :host {
+    grid-template-columns: 1fr;
+  }
+}
